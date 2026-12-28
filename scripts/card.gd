@@ -62,12 +62,14 @@ func change_traits(new_str: String) -> void:
 func change_type(new_str: String) -> void:
 	%TypeLabel.text = new_str
 	card_type = new_str
+	%AbilitiesContainer.size.y = 330.0
 	
 	if new_str == "Creature" or new_str == "Team Captain":
 		%CardPowerHealth.visible = true
 		%PowerLabel.visible = true
 		%HealthLabel.visible = true
 		%TributeLabel.visible = true
+		%AbilitiesContainer.size.y = 258.0
 	elif new_str == "Curse" or new_str == "Tribute":
 		%CardPowerHealth.visible = false
 		%PowerLabel.visible = false
@@ -82,7 +84,7 @@ func change_type(new_str: String) -> void:
 
 func change_abilities(new_str: String) -> void:
 	card_abilities = new_str
-	new_str = Global.format_rich_text(new_str)
+	new_str = Global.format_rich_text(new_str, %AbilitiesLabel)
 	%AbilitiesLabel.text = new_str
 
 
@@ -188,4 +190,4 @@ func change_name_width(name_width: float):
 
 
 func change_artist(artist_name: String):
-	%ArtistLabel.text = Global.format_rich_text("[i]{b} " + artist_name + "[/i]")
+	%ArtistLabel.text = Global.format_rich_text("[i]{b} " + artist_name + "[/i]", %ArtistLabel)

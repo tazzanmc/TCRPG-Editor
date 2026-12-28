@@ -67,7 +67,7 @@ func _unhandled_input(event: InputEvent):
 			get_tree().quit()
 
 
-func format_rich_text(old_text: String) -> String:
+func format_rich_text(old_text: String, text_label: RichTextLabel = null) -> String:
 	var new_text: String
 	
 	## Replace guild icons
@@ -100,6 +100,14 @@ func format_rich_text(old_text: String) -> String:
 	## Brush
 	new_text = new_text.replace("{b}","[img height=1.2em]res://assets/icons/brush.svg[/img]")
 	new_text = new_text.replace("{B}","[img height=1.2em]res://assets/icons/brush.svg[/img]")
+	
+	## Italics color
+	var italics_color: String = "#858585"
+	if text_label != null and text_label.theme.has_color("font_italics_color", "RichTextLabel"):
+		italics_color = text_label.theme.get_color("font_italics_color", "RichTextLabel").to_html(false)
+
+	new_text = new_text.replace("[i]", "[i][color="+italics_color+"]")
+	new_text = new_text.replace("[/i]", "[/color][/i]")
 	
 	return new_text
 

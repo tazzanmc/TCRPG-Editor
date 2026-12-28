@@ -16,6 +16,7 @@
 [ext_resource type="Texture2D" uid="uid://fv0eb0krxd4q" path="res://assets/icons/root.svg" id="10_xjciw"]
 [ext_resource type="Texture2D" uid="uid://bnj1dhhj7qstg" path="res://assets/icons/grave.svg" id="11_xjciw"]
 [ext_resource type="Theme" uid="uid://b7owq4kcwu0of" path="res://assets/themes/text_theme.tres" id="12_u8dfr"]
+[ext_resource type="Theme" uid="uid://dtwgnq5547mlu" path="res://assets/themes/artist_text_theme.tres" id="16_54seb"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_xjciw"]
 shader = ExtResource("4_54seb")
@@ -214,11 +215,12 @@ text = "Card Traits"
 label_settings = SubResource("LabelSettings_nvopj")
 
 [node name="AbilitiesContainer" type="PanelContainer" parent="Text" unique_id=68231913]
+unique_name_in_owner = true
 layout_mode = 0
 offset_left = 83.0
 offset_top = 632.0
 offset_right = 687.0
-offset_bottom = 932.0
+offset_bottom = 890.0
 theme_override_styles/panel = SubResource("StyleBoxEmpty_m1mpe")
 
 [node name="AbilitiesLabel" type="RichTextLabel" parent="Text/AbilitiesContainer" unique_id=306201887]
@@ -251,7 +253,7 @@ unique_name_in_owner = true
 texture_filter = 4
 custom_minimum_size = Vector2(1, 1)
 layout_mode = 2
-theme = ExtResource("12_u8dfr")
+theme = ExtResource("16_54seb")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/normal_font_size = 18
 theme_override_font_sizes/bold_font_size = 18
