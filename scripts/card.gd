@@ -112,39 +112,67 @@ func change_art(new_tex: Texture2D, new_offset: Vector2 = Vector2(0.0, 0.0), new
 
 func change_guids(new_guilds: Array) -> void:
 	card_guilds = new_guilds
-	if new_guilds == [false, false, false, false, false]:
-		%CardOutline.modulate = Color(1.0, 1.0, 1.0)
+	var temp_guilds: Array = new_guilds.duplicate()
+	var colors: int = 0
+	if temp_guilds == [false, false, false, false, false]:
+		colors += 1
+		%CardOutline.set_instance_shader_parameter("color1", Global.colors.white)
 	
-	for i in range(new_guilds.size()):
-		if new_guilds[0] == true:
-			%ArdorSymbol.visible = true
-			%CardOutline.modulate = Color(0.61, 0.898, 0.61)
-		else:
-			%ArdorSymbol.visible = false
-			
-		if new_guilds[1] == true:
-			%SparkSymbol.visible = true
-			%CardOutline.modulate = Color(1.481, 0.898, 0.316)
-		else:
-			%SparkSymbol.visible = false
-			
-		if new_guilds[2] == true:
-			%SteamSymbol.visible = true
-			%CardOutline.modulate = Color(0.607, 0.898, 1.19)
-		else:
-			%SteamSymbol.visible = false
-			
-		if new_guilds[3] == true:
-			%RootSymbol.visible = true
-			%CardOutline.modulate = Color(0.898, 0.606, 0.313)
-		else:
-			%RootSymbol.visible = false
-			
-		if new_guilds[4] == true:
-			%GraveSymbol.visible = true
-			%CardOutline.modulate = Color(0.898, 0.61, 0.898)
-		else:
-			%GraveSymbol.visible = false
+	if temp_guilds[0] == true:
+		colors += 1
+		%ArdorSymbol.visible = true
+	else:
+		%ArdorSymbol.visible = false
+		
+	if temp_guilds[1] == true:
+		colors += 1
+		%SparkSymbol.visible = true
+	else:
+		%SparkSymbol.visible = false
+		
+	if temp_guilds[2] == true:
+		colors += 1
+		%SteamSymbol.visible = true
+	else:
+		%SteamSymbol.visible = false
+		
+	if temp_guilds[3] == true:
+		colors += 1
+		%RootSymbol.visible = true
+	else:
+		%RootSymbol.visible = false
+		
+	if temp_guilds[4] == true:
+		colors += 1
+		%GraveSymbol.visible = true
+	else:
+		%GraveSymbol.visible = false
+	
+	print("Before for: ",new_guilds)
+	for i : int in range(colors):
+		var color_slot: String = "color" + str(i + 1)
+		if temp_guilds[0] == true:
+			%CardOutline.set_instance_shader_parameter(color_slot, Global.colors.ardor_border)
+			temp_guilds[0] = false
+			print("Ardor change: ",new_guilds)
+		elif temp_guilds[1] == true:
+			%CardOutline.set_instance_shader_parameter(color_slot, Global.colors.spark_border)
+			temp_guilds[1] = false
+			print("Spark change: ",new_guilds)
+		elif temp_guilds[2] == true:
+			%CardOutline.set_instance_shader_parameter(color_slot, Global.colors.steam_border)
+			temp_guilds[2] = false
+			print("Steam change: ",new_guilds)
+		elif temp_guilds[3] == true:
+			%CardOutline.set_instance_shader_parameter(color_slot, Global.colors.root_border)
+			temp_guilds[3] = false
+			print("Root change: ",new_guilds)
+		elif temp_guilds[4] == true:
+			%CardOutline.set_instance_shader_parameter(color_slot, Global.colors.grave_border)
+			temp_guilds[4] = false
+			print("Grave change: ",new_guilds)
+	print("Before change return: ",new_guilds)
+	%CardOutline.set_instance_shader_parameter("colors", colors)
 
 
 func change_font_size(font_size: int):

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg width="100%" height="100%" viewBox="0 0 750 1050" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:affinity="https://www.affinity.studio/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:1.5;">
+    <g id="Inner-Border" affinity:id="Inner Border">
+        <g id="Inner-Borger" affinity:id="Inner Borger" transform="matrix(1,0,0,1,5,1.31839)">
+            <path d="M687.897,39.246C703.351,39.246 715.897,51.792 715.897,67.246L715.897,971.754C715.897,987.208 703.351,999.754 687.897,999.754L56.103,999.754C40.649,999.754 28.103,987.208 28.103,971.754L28.103,67.246C28.103,51.792 40.649,39.246 56.103,39.246L687.897,39.246ZM687.897,64.144L56.103,64.144C54.391,64.144 53.001,65.534 53.001,67.246L53.001,971.754C53.001,973.466 54.391,974.856 56.103,974.856L687.897,974.856C689.609,974.856 690.999,973.466 690.999,971.754L690.999,67.246C690.999,65.534 689.609,64.144 687.897,64.144Z" style="fill:white;fill-opacity:0.99;"/>
+        </g>
+        <g id="trapezoids">
+            <g transform="matrix(0,1.451397,-0.066116,0,54.760331,-3.861446)">
+                <path d="M674.2,72L679,193L44,193L48.8,72L674.2,72Z" style="fill:rgb(169,169,169);stroke:url(#_Linear1);stroke-width:8.11px;"/>
+            </g>
+            <g transform="matrix(-0,1.451397,0.066116,0,699.239669,-3.861446)">
+                <path d="M674.2,72L679,193L44,193L48.8,72L674.2,72Z" style="fill:rgb(169,169,169);stroke:url(#_Linear2);stroke-width:8.11px;"/>
+            </g>
+            <g transform="matrix(-1.017323,0,-0,-0.066116,744.762205,61.760331)">
+                <path d="M674.2,72L679,193L44,193L48.8,72L674.2,72Z" style="fill:rgb(169,169,169);stroke:url(#_Linear3);stroke-width:11.56px;"/>
+            </g>
+            <g transform="matrix(1.017323,-0,0,0.066116,9.237795,979.239669)">
+                <path d="M674.2,72L679,193L44,193L48.8,72L674.2,72Z" style="fill:rgb(169,169,169);stroke:url(#_Linear4);stroke-width:11.56px;"/>
+            </g>
+        </g>
+    </g>
+    <g id="Borger" transform="matrix(1,0,0,1,5,1.31839)">
+        <path d="M687.897,39.246C703.351,39.246 715.897,51.792 715.897,67.246L715.897,971.754C715.897,987.208 703.351,999.754 687.897,999.754L56.103,999.754C40.649,999.754 28.103,987.208 28.103,971.754L28.103,67.246C28.103,51.792 40.649,39.246 56.103,39.246L687.897,39.246Z" style="fill:none;stroke:url(#_Linear5);stroke-width:10px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+    </g>
+    <defs>
+        <linearGradient id="_Linear1" x1="0" y1="0" x2="1" y2="0" gradientUnits="userSpaceOnUse" gradientTransform="matrix(635,0,0,121,44,132.5)"><stop offset="0" style="stop-color:rgb(211,211,211);stop-opacity:1"/><stop offset="0.09" style="stop-color:rgb(193,193,193);stop-opacity:1"/><stop offset="0.2" style="stop-color:rgb(176,176,176);stop-opacity:1"/><stop offset="0.5" style="stop-color:rgb(169,169,169);stop-opacity:1"/><stop offset="0.8" style="stop-color:rgb(176,176,176);stop-opacity:1"/><stop offset="0.91" style="stop-color:rgb(193,193,193);stop-opacity:1"/><stop offset="1" style="stop-color:rgb(211,211,211);stop-opacity:1"/></linearGradient>
+        <linearGradient id="_Linear2" x1="0" y1="0" x2="1" y2="0" gradientUnits="userSpaceOnUse" gradientTransform="matrix(635,0,0,121,44,132.5)"><stop offset="0" style="stop-color:rgb(211,211,211);stop-opacity:1"/><stop offset="0.09" style="stop-color:rgb(193,193,193);stop-opacity:1"/><stop offset="0.2" style="stop-color:rgb(176,176,176);stop-opacity:1"/><stop offset="0.5" style="stop-color:rgb(169,169,169);stop-opacity:1"/><stop offset="0.8" style="stop-color:rgb(176,176,176);stop-opacity:1"/><stop offset="0.91" style="stop-color:rgb(193,193,193);stop-opacity:1"/><stop offset="1" style="stop-color:rgb(211,211,211);stop-opacity:1"/></linearGradient>
+        <linearGradient id="_Linear3" x1="0" y1="0" x2="1" y2="0" gradientUnits="userSpaceOnUse" gradientTransform="matrix(635,0,0,121,44,132.5)"><stop offset="0" style="stop-color:rgb(211,211,211);stop-opacity:1"/><stop offset="0.09" style="stop-color:rgb(193,193,193);stop-opacity:1"/><stop offset="0.2" style="stop-color:rgb(176,176,176);stop-opacity:1"/><stop offset="0.5" style="stop-color:rgb(169,169,169);stop-opacity:1"/><stop offset="0.8" style="stop-color:rgb(176,176,176);stop-opacity:1"/><stop offset="0.91" style="stop-color:rgb(193,193,193);stop-opacity:1"/><stop offset="1" style="stop-color:rgb(211,211,211);stop-opacity:1"/></linearGradient>
+        <linearGradient id="_Linear4" x1="0" y1="0" x2="1" y2="0" gradientUnits="userSpaceOnUse" gradientTransform="matrix(635,0,0,121,44,132.5)"><stop offset="0" style="stop-color:rgb(211,211,211);stop-opacity:1"/><stop offset="0.09" style="stop-color:rgb(193,193,193);stop-opacity:1"/><stop offset="0.2" style="stop-color:rgb(176,176,176);stop-opacity:1"/><stop offset="0.5" style="stop-color:rgb(169,169,169);stop-opacity:1"/><stop offset="0.8" style="stop-color:rgb(176,176,176);stop-opacity:1"/><stop offset="0.91" style="stop-color:rgb(193,193,193);stop-opacity:1"/><stop offset="1" style="stop-color:rgb(211,211,211);stop-opacity:1"/></linearGradient>
+        <linearGradient id="_Linear5" x1="0" y1="0" x2="1" y2="0" gradientUnits="userSpaceOnUse" gradientTransform="matrix(697.794015,0,0,697.794015,23.102993,519.5)"><stop offset="0" style="stop-color:rgb(154,154,154);stop-opacity:0.99"/><stop offset="1" style="stop-color:rgb(128,128,128);stop-opacity:0.99"/></linearGradient>
+    </defs>
+</svg>

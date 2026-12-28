@@ -46,6 +46,7 @@ func _process(_delta: float) -> void:
 
 
 func hide_scene(_from_signal: bool = false) -> void:
+	%Timer.paused = true
 	%CardViewerCanvas.visible = false
 	visible = false
 	
@@ -55,6 +56,7 @@ func hide_scene(_from_signal: bool = false) -> void:
 
 
 func unhide_scene(_from_signal: bool = false) -> void:
+	%Timer.paused = false
 	%CardViewerCanvas.visible = true
 	visible = true
 	
@@ -146,10 +148,13 @@ func create_card(card_path: String, card: Dictionary = saved_card, card_it: int 
 		card_inst.change_tribute("X")
 	else:
 		card_inst.change_tribute(str(int(Global.set_or_default(card, "Tribute", 1))))
+	print("Before change guilds: ", card["Guilds"])
 	card_inst.change_guids(Global.set_or_default(card, "Guilds", [true, true, true, true, true]))
+	print("After change guilds: ", card["Guilds"])
 	
 	# Update loaded cards if it isn't a team captain or curse
 	if Global.set_or_default(card, "Type", "Creature") != "Team Captain" and Global.set_or_default(card, "Type", "Creature") != "Curse":
+		print("Update: ", card["Guilds"])
 		if Global.set_or_default(card, "Guilds", [true, true, true, true, true]) == [true, false, false, false, false]:
 			loaded_ardor_cards += 1
 		elif Global.set_or_default(card, "Guilds", [true, true, true, true, true]) == [false, true, false, false, false]:
@@ -191,8 +196,10 @@ func load_cards(paths: PackedStringArray, cards_per_row: int = 6) -> void:
 	for i in paths.size():
 		# Very minor wait to prevent freezing
 		await get_tree().create_timer(0.001).timeout
-		saved_card = Global.parse_json(paths[i])
-		create_card(paths[i], saved_card, i, cards_per_row, true)
+		var new_card: Dictionary = Global.parse_json(paths[i])
+		print(new_card)
+		saved_card = new_card
+		create_card(paths[i], new_card, i, cards_per_row, true)
 
 
 func bulk_save_cards(path: String) -> void:

@@ -4,6 +4,16 @@ class_name G
 const default_card : String = "res://assets/default_card.json"
 const default_art : String = "res://assets/textures/art_placeholder.png"
 
+const colors : Dictionary = {
+	"white" : Color("fefefe"),
+	"ardor_border" : Color(0.698, 0.91, 0.62, 1.0),
+	"spark_border" : Color(1.0, 0.788, 0.49, 1.0),
+	"steam_border" : Color(0.78, 0.894, 1.0, 1.0),
+	"root_border" : Color(0.79, 0.675, 0.561, 1.0),
+	"grave_border" : Color(0.9, 0.603, 0.9, 1.0),
+}
+
+
 signal global_signal(msg: String)
 
 var saved_json : String = "res://assets/default_card.json"
@@ -61,17 +71,17 @@ func format_rich_text(old_text: String) -> String:
 	var new_text: String
 	
 	## Replace guild icons
-	new_text = old_text.replace("{a}","[img height=1.2em]res://assets/textures/ardor_text.png[/img]")
-	new_text = new_text.replace("{g}","[img height=1.2em]res://assets/textures/grave_text.png[/img]")
-	new_text = new_text.replace("{r}","[img height=1.2em]res://assets/textures/root_text.png[/img]")
-	new_text = new_text.replace("{s}","[img height=1.2em]res://assets/textures/spark_text.png[/img]")
-	new_text = new_text.replace("{t}","[img height=1.2em]res://assets/textures/steam_text.png[/img]")
+	new_text = old_text.replace("{a}","[img height=1.2em]res://assets/icons/ardor_text.svg[/img]")
+	new_text = new_text.replace("{g}","[img height=1.2em]res://assets/icons/grave_text.svg[/img]")
+	new_text = new_text.replace("{r}","[img height=1.2em]res://assets/icons/root_text.svg[/img]")
+	new_text = new_text.replace("{s}","[img height=1.2em]res://assets/icons/spark_text.svg[/img]")
+	new_text = new_text.replace("{t}","[img height=1.2em]res://assets/icons/steam_text.svg[/img]")
 	# Repeat for caps
-	new_text = new_text.replace("{A}","[img height=1.2em]res://assets/textures/ardor_text.png[/img]")
-	new_text = new_text.replace("{G}","[img height=1.2em]res://assets/textures/grave_text.png[/img]")
-	new_text = new_text.replace("{R}","[img height=1.2em]res://assets/textures/root_text.png[/img]")
-	new_text = new_text.replace("{S}","[img height=1.2em]res://assets/textures/spark_text.png[/img]")
-	new_text = new_text.replace("{T}","[img height=1.2em]res://assets/textures/steam_text.png[/img]")
+	new_text = new_text.replace("{A}","[img height=1.2em]res://assets/icons/ardor_text.svg[/img]")
+	new_text = new_text.replace("{G}","[img height=1.2em]res://assets/icons/grave_text.svg[/img]")
+	new_text = new_text.replace("{R}","[img height=1.2em]res://assets/icons/root_text.svg[/img]")
+	new_text = new_text.replace("{S}","[img height=1.2em]res://assets/icons/spark_text.svg[/img]")
+	new_text = new_text.replace("{T}","[img height=1.2em]res://assets/icons/steam_text.svg[/img]")
 	
 	## Generic costs
 	new_text = new_text.replace("{0}","[img height=1.2em]res://assets/textures/generic_0.png[/img]")
@@ -88,12 +98,12 @@ func format_rich_text(old_text: String) -> String:
 	new_text = new_text.replace("{X}","[img height=1.2em]res://assets/textures/generic_x.png[/img]")
 	
 	## Brush
-	new_text = new_text.replace("{b}","[img height=1.2em]res://assets/textures/brush.png[/img]")
-	new_text = new_text.replace("{B}","[img height=1.2em]res://assets/textures/brush.png[/img]")
+	new_text = new_text.replace("{b}","[img height=1.2em]res://assets/icons/brush.svg[/img]")
+	new_text = new_text.replace("{B}","[img height=1.2em]res://assets/icons/brush.svg[/img]")
 	
 	return new_text
 
-
+## Gets the specified key of the entered dictionary. If it doesn't exist, return a fallback instead.
 func set_or_default(set_to: Dictionary, key: Variant, default: Variant) -> Variant:
 	if set_to.has(key):
 		return set_to[key]

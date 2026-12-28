@@ -24,10 +24,12 @@ func _process(_delta: float) -> void:
 
 
 func hide_scene(_from_signal: bool = false) -> void:
+	%Timer.paused = true
 	visible = false
 
 
 func unhide_scene(from_signal: bool = false) -> void:
+	%Timer.paused = false
 	visible = true
 	camera.offset = Vector2(0,0)
 	camera.zoom = Vector2(1.0,1.0)

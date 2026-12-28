@@ -240,6 +240,7 @@ size_flags_horizontal = 3
 text = "No"
 
 [node name="Timer" type="Timer" parent="." unique_id=1933991814]
+unique_name_in_owner = true
 wait_time = 0.1
 autostart = true
 

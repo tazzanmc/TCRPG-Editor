@@ -520,6 +520,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 
 [node name="Timer" type="Timer" parent="." unique_id=1713745491]
+unique_name_in_owner = true
 wait_time = 0.1
 autostart = true
 
