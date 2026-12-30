@@ -21,15 +21,16 @@ func _ready() -> void:
 func update_card() -> void:
 	var new_card = Global.parse_json(card_json_path)
 	var art_path : String
+	var art_file : ImageTexture
 	
 	# Set the art file path
 	if new_card.has("Art"):
 		var json_art_path : String = new_card["Art"]
 		art_path = json_art_path
+		art_file = ImageTexture.create_from_image(Image.load_from_file(art_path))
 	else:
 		art_path = Global.default_art
-	
-	var art_file = ImageTexture.create_from_image(Image.load_from_file(art_path))
+		art_file = load(Global.default_art)
 	
 	# Format card
 	change_name(Global.set_or_default(new_card, "Name", ""))
@@ -39,7 +40,7 @@ func update_card() -> void:
 	change_health(int(Global.set_or_default(new_card, "Health", 0)))
 	change_abilities(Global.set_or_default(new_card, "Abilities", ""))
 	change_art(art_file, Vector2(Global.set_or_default(new_card, "ArtXOffset", 0),Global.set_or_default(new_card, "ArtYOffset", 0)), Global.set_or_default(new_card, "ArtScale", 1.0))
-	change_font_size(Global.set_or_default(new_card, "FontSize", 32.0))
+	change_font_size(Global.set_or_default(new_card, "AutoFontSize", true),Global.set_or_default(new_card, "FontSize", 32.0))
 	change_name_width(Global.set_or_default(new_card, "NameWidth", 10.0))
 	change_artist(Global.set_or_default(new_card, "Artist", ""))
 	if Global.set_or_default(new_card, "X", false):
@@ -150,39 +151,33 @@ func change_guids(new_guilds: Array) -> void:
 	else:
 		%GraveSymbol.visible = false
 	
-	print("Before for: ",new_guilds)
 	for i : int in range(colors):
 		var color_slot: String = "color" + str(i + 1)
 		if temp_guilds[0] == true:
 			%CardOutline.set_instance_shader_parameter(color_slot, Global.colors.ardor_border)
 			temp_guilds[0] = false
-			print("Ardor change: ",new_guilds)
 		elif temp_guilds[1] == true:
 			%CardOutline.set_instance_shader_parameter(color_slot, Global.colors.spark_border)
 			temp_guilds[1] = false
-			print("Spark change: ",new_guilds)
 		elif temp_guilds[2] == true:
 			%CardOutline.set_instance_shader_parameter(color_slot, Global.colors.steam_border)
 			temp_guilds[2] = false
-			print("Steam change: ",new_guilds)
 		elif temp_guilds[3] == true:
 			%CardOutline.set_instance_shader_parameter(color_slot, Global.colors.root_border)
 			temp_guilds[3] = false
-			print("Root change: ",new_guilds)
 		elif temp_guilds[4] == true:
 			%CardOutline.set_instance_shader_parameter(color_slot, Global.colors.grave_border)
 			temp_guilds[4] = false
-			print("Grave change: ",new_guilds)
-	print("Before change return: ",new_guilds)
 	%CardOutline.set_instance_shader_parameter("colors", colors)
 
 
-func change_font_size(font_size: int):
-	%AbilitiesLabel["theme_override_font_sizes/normal_font_size"] = font_size
-	%AbilitiesLabel["theme_override_font_sizes/bold_font_size"] = font_size
-	%AbilitiesLabel["theme_override_font_sizes/bold_italics_font_size"] = font_size
-	%AbilitiesLabel["theme_override_font_sizes/italics_font_size"] = font_size
-	%AbilitiesLabel["theme_override_font_sizes/mono_font_size"] = font_size
+func change_font_size(auto_size: bool, font_size: int):
+	if not auto_size:
+		%AbilitiesLabel["theme_override_font_sizes/normal_font_size"] = font_size
+		%AbilitiesLabel["theme_override_font_sizes/bold_font_size"] = font_size
+		%AbilitiesLabel["theme_override_font_sizes/bold_italics_font_size"] = font_size
+		%AbilitiesLabel["theme_override_font_sizes/italics_font_size"] = font_size
+		%AbilitiesLabel["theme_override_font_sizes/mono_font_size"] = font_size
 
 
 func change_name_width(name_width: float):

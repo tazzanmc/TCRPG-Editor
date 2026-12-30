@@ -17,6 +17,7 @@
 [ext_resource type="Texture2D" uid="uid://bnj1dhhj7qstg" path="res://assets/icons/grave.svg" id="11_xjciw"]
 [ext_resource type="Theme" uid="uid://b7owq4kcwu0of" path="res://assets/themes/text_theme.tres" id="12_u8dfr"]
 [ext_resource type="Theme" uid="uid://dtwgnq5547mlu" path="res://assets/themes/artist_text_theme.tres" id="16_54seb"]
+[ext_resource type="Script" uid="uid://leehmvr1x5lu" path="res://addons/AutoSizeText/ui/AutoSizeRichTextLabel.gd" id="17_3ydx5"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_xjciw"]
 shader = ExtResource("4_54seb")
@@ -72,7 +73,7 @@ offset_top = 132.0
 offset_right = 701.0
 offset_bottom = 628.0
 texture = ExtResource("3_42b55")
-expand_mode = 5
+expand_mode = 1
 stretch_mode = 6
 
 [node name="CardArt" type="TextureRect" parent="CardArtFrame" unique_id=1393443380]
@@ -223,22 +224,23 @@ offset_right = 687.0
 offset_bottom = 890.0
 theme_override_styles/panel = SubResource("StyleBoxEmpty_m1mpe")
 
-[node name="AbilitiesLabel" type="RichTextLabel" parent="Text/AbilitiesContainer" unique_id=306201887]
+[node name="AbilitiesLabel" type="RichTextLabel" parent="Text/AbilitiesContainer" unique_id=1382931403]
 unique_name_in_owner = true
 texture_filter = 4
 custom_minimum_size = Vector2(1, 1)
 layout_mode = 2
 theme = ExtResource("12_u8dfr")
-theme_override_font_sizes/normal_font_size = 32
-theme_override_font_sizes/bold_font_size = 32
-theme_override_font_sizes/bold_italics_font_size = 32
-theme_override_font_sizes/italics_font_size = 32
-theme_override_font_sizes/mono_font_size = 32
+theme_override_font_sizes/normal_font_size = 38
+theme_override_font_sizes/bold_font_size = 38
+theme_override_font_sizes/bold_italics_font_size = 38
+theme_override_font_sizes/italics_font_size = 38
+theme_override_font_sizes/mono_font_size = 38
 bbcode_enabled = true
-text = "Passive effects are just typed out normal like this.
-[b]Ability:[/b] Activated abilities like this exhaust the card after use.
-{A}{G}{R}{S}{T}{0}{1}{2}{3}{4}{5}{6}{7}{8}{9}"
+scroll_active = false
 autowrap_mode = 2
+script = ExtResource("17_3ydx5")
+watch_text_change = true
+metadata/_custom_type_script = "uid://leehmvr1x5lu"
 
 [node name="ArtistContainer" type="PanelContainer" parent="Text" unique_id=176409206]
 layout_mode = 0

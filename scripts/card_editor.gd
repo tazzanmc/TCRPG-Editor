@@ -1,6 +1,6 @@
 extends Control
 
-var art_path : String = "res://assets/textures/art_placeholder.png"
+var art_path : String = Global.default_art
 
 @export var card_scene: PackedScene
 
@@ -56,7 +56,7 @@ func update_card(guilds: Array = []) -> void:
 	card_inst.change_health(int(%HealthNumber.value))
 	card_inst.change_abilities(%AbilitiesField.text)
 	card_inst.change_art(art_file, Vector2(int(%XOffsetSlider.value),int(%YOffsetSlider.value)), %ScaleSlider.value)
-	card_inst.change_font_size(%FontSizeNumber.value)
+	card_inst.change_font_size(%AutoFontSize.button_pressed, %FontSizeNumber.value)
 	card_inst.change_name_width(%NameWidthNumber.value)
 	card_inst.change_artist(%ArtistField.text)
 	
@@ -82,10 +82,11 @@ func load_card() -> void:
 	if saved_card.has("Art"):
 		var json_art_path : String = saved_card["Art"]
 		art_path = json_art_path
+		art_file = ImageTexture.create_from_image(Image.load_from_file(art_path))
 	else:
-		art_path = "res://assets/textures/art_placeholder.png"
+		art_path = Global.default_art
+		art_file = load(art_path)
 	
-	art_file = ImageTexture.create_from_image(Image.load_from_file(art_path))
 	
 	%NameField.text = Global.set_or_default(saved_card, "Name", "")
 	%TraitsField.text = Global.set_or_default(saved_card, "Traits", "")
@@ -99,6 +100,7 @@ func load_card() -> void:
 	%XCheckBox.button_pressed = Global.set_or_default(saved_card, "X", false)
 	%CostNumber.value = Global.set_or_default(saved_card, "Tribute", 1)
 	%FontSizeNumber.value = Global.set_or_default(saved_card, "FontSize", 32.0)
+	%AutoFontSize.button_pressed = Global.set_or_default(saved_card, "AutoFontSize", true)
 	%NameWidthNumber.value = Global.set_or_default(saved_card, "NameWidth", 10.0)
 	%ArtistField.text = Global.set_or_default(saved_card, "Artist", "")
 	
@@ -126,6 +128,7 @@ func save_card() -> void:
 	saved_card["X"] = %XCheckBox.button_pressed
 	saved_card["Tribute"] = %CostNumber.value
 	saved_card["FontSize"] = %FontSizeNumber.value
+	saved_card["AutoFontSize"] = %AutoFontSize.button_pressed
 	saved_card["NameWidth"] = %NameWidthNumber.value
 	saved_card["Artist"] = %ArtistField.text
 	

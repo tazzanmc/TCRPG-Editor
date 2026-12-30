@@ -2,7 +2,7 @@ extends Control
 
 @export var main_scene : String = "res://scenes/main.tscn"
 
-var art_path : String = "res://assets/textures/art_placeholder.png"
+var art_path : String = Global.default_art
 var loaded_cards : int = 0
 var loaded_real_cards : int = 0
 var loaded_card_paths : PackedStringArray
@@ -141,20 +141,17 @@ func create_card(card_path: String, card: Dictionary = saved_card, card_it: int 
 	card_inst.change_health(int(Global.set_or_default(card, "Health", 0)))
 	card_inst.change_abilities(Global.set_or_default(card, "Abilities", ""))
 	card_inst.change_art(art_file, Vector2(Global.set_or_default(card, "ArtXOffset", 0),Global.set_or_default(card, "ArtYOffset", 0)), Global.set_or_default(card, "ArtScale", 1.0))
-	card_inst.change_font_size(Global.set_or_default(card, "FontSize", 32.0))
+	card_inst.change_font_size(Global.set_or_default(card, "AutoFontSize", true), Global.set_or_default(card, "FontSize", 32.0))
 	card_inst.change_name_width(Global.set_or_default(card, "NameWidth", 10.0))
 	card_inst.change_artist(Global.set_or_default(card, "Artist", ""))
 	if Global.set_or_default(card, "X", false):
 		card_inst.change_tribute("X")
 	else:
 		card_inst.change_tribute(str(int(Global.set_or_default(card, "Tribute", 1))))
-	print("Before change guilds: ", card["Guilds"])
 	card_inst.change_guids(Global.set_or_default(card, "Guilds", [true, true, true, true, true]))
-	print("After change guilds: ", card["Guilds"])
 	
 	# Update loaded cards if it isn't a team captain or curse
 	if Global.set_or_default(card, "Type", "Creature") != "Team Captain" and Global.set_or_default(card, "Type", "Creature") != "Curse":
-		print("Update: ", card["Guilds"])
 		if Global.set_or_default(card, "Guilds", [true, true, true, true, true]) == [true, false, false, false, false]:
 			loaded_ardor_cards += 1
 		elif Global.set_or_default(card, "Guilds", [true, true, true, true, true]) == [false, true, false, false, false]:
